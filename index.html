@@ -1,351 +1,991 @@
 <!DOCTYPE html>
+
 <html lang="es" class="dark">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RECARGAS — APK Gamer Oficial</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Orbitron', 'Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      background-color: #060913;
-      color: #f1f5f9;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-    .font-display {
-      font-family: 'Orbitron', 'Inter', sans-serif;
-    }
-    .neon-grid {
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.12), transparent 36%),
-        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 42%);
-    }
-    .glass-card {
-      background: linear-gradient(155deg, rgba(16, 23, 46, 0.92), rgba(9, 13, 28, 0.95));
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    .neon-border-cyan {
-      border-color: rgba(0, 240, 255, 0.55);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.18);
-    }
-    .accordion-panel {
-      transition: all 0.22s ease;
-    }
-  </style>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>RECARGAS — APK Gamer Oficial</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+<script>
+
+tailwind.config = {
+
+darkMode: 'class',
+
+theme: {
+
+extend: {
+
+fontFamily: {
+
+sans: ['Inter', 'system-ui', 'sans-serif'],
+
+display: ['Orbitron', 'Inter', 'sans-serif'],
+
+},
+
+},
+
+},
+
+};
+
+</script>
+
+<style>
+
+* {
+
+box-sizing: border-box;
+
+-webkit-tap-highlight-color: transparent;
+
+}
+
+html, body {
+
+margin: 0;
+
+padding: 0;
+
+overflow-x: hidden;
+
+background-color: #060913;
+
+color: #f1f5f9;
+
+font-family: 'Inter', system-ui, sans-serif;
+
+}
+
+.font-display {
+
+font-family: 'Orbitron', 'Inter', sans-serif;
+
+}
+
+.neon-grid {
+
+background-image:
+
+radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.12), transparent 36%),
+
+radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.14), transparent 38%),
+
+radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 42%);
+
+}
+
+.glass-card {
+
+background: linear-gradient(155deg, rgba(16, 23, 46, 0.92), rgba(9, 13, 28, 0.95));
+
+border: 1px solid rgba(148, 163, 184, 0.16);
+
+box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+}
+
+.neon-border-cyan {
+
+border-color: rgba(0, 240, 255, 0.55);
+
+box-shadow: 0 0 20px rgba(0, 240, 255, 0.18);
+
+}
+
+.accordion-panel {
+
+transition: all 0.22s ease;
+
+}
+
+</style>
+
 </head>
+
 <body class="neon-grid min-h-screen pb-28">
-  <!-- Contenedor de notificaciones toast -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- Encabezado principal -->
-  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#070b17]/90 border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
-      <div id="brandHeaderTrigger" class="flex items-center gap-2.5 cursor-pointer select-none shrink-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-600 flex items-center justify-center font-display font-black text-slate-950 text-xs sm:text-sm shrink-0 shadow-lg shadow-cyan-500/20">
-          FF
-        </div>
-        <div class="shrink-0">
-          <div class="flex items-center gap-1.5">
-            <span class="font-display font-extrabold text-xs sm:text-base tracking-wide text-white whitespace-nowrap">RECARGAS</span>
-            <span class="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 whitespace-nowrap shrink-0">
-              APK Gamer Oficial
-            </span>
-          </div>
-          <p class="text-[10px] sm:text-xs text-slate-400 whitespace-nowrap">
-            Tasa Binance: <span id="headerRateLabel" class="text-cyan-300 font-mono font-semibold">Bs 1140.00</span> · Margen <span id="headerMarginLabel" class="text-emerald-300 font-semibold">+10%</span>
-          </p>
-        </div>
-      </div>
+<!-- Contenedor de notificaciones toast -->
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a
-          id="headerWhatsappLink"
-          href="https://wa.me/584269959281?text=Hola%20Soporte%20RECARGAS%20APK%20Gamer%20Oficial%2C%20quiero%20abrir%20y%20consultar%20mi%20recarga%20Free%20Fire."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-bold transition active:scale-95 whitespace-nowrap shrink-0"
-        >
-          <span class="shrink-0">💬</span>
-          <span class="hidden md:inline">WhatsApp</span>
-          <span id="headerWhatsappText" class="font-mono text-[11px] whitespace-nowrap">04269959281</span>
-        </a>
+<div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-        <button
-          type="button"
-          id="headerProfilePill"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/35 text-xs font-bold transition active:scale-95 whitespace-nowrap shrink-0"
-        >
-          <span id="headerSessionDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <span id="headerProfileText" class="whitespace-nowrap">Jugador (0 pts)</span>
-        </button>
-      </div>
-    </div>
-  </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
-    <!-- Banner promocional superior -->
-    <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-cyan-500/25">
-      <div class="space-y-1">
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[11px] font-bold">
-          <span>⚡</span>
-          <span>+<span class="bonus-pct-text">10</span>% BONUS EN DIAMANTES</span>
-        </div>
-        <h1 class="font-display text-lg sm:text-xl font-extrabold text-white">
-          Recargas Rápidas — Free Fire
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-300">
-          Compra paquetes desde 110 hasta 6,160 diamantes (+10% bono) por ID directo y paga por Pago Móvil o Binance al final de tu pedido.
-        </p>
-      </div>
-      <button
-        type="button"
-        id="promoGoRechargeBtn"
-        class="px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 hover:from-cyan-300 hover:to-indigo-400 text-slate-950 font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-lg shadow-cyan-500/20 transition active:scale-95"
-      >
-        Ir a Recargar →
-      </button>
-    </section>
 
-    <!-- VISTA 1: INICIO -->
-    <section id="tab-inicio" class="space-y-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-display text-base sm:text-lg font-bold text-white">Juegos Disponibles</h2>
-          <p class="text-xs text-slate-400">Free Fire activo ahora · Próximamente más juegos activos</p>
-        </div>
-        <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-semibold">
-          1 Juego Activo
-        </span>
-      </div>
+<!-- Encabezado principal -->
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <article id="gameCardFreeFire" class="glass-card rounded-2xl overflow-hidden border border-cyan-400/40 hover:neon-border-cyan transition cursor-pointer group">
-          <div class="p-4 flex items-center justify-between gap-3">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-500/90 text-slate-950 text-[10px] font-extrabold uppercase mb-1.5">
-                Activo 24/7 · +10% Bonus
-              </span>
-              <h3 class="font-display text-base font-bold text-white">Free Fire — Recarga ID</h3>
-              <p class="text-xs text-slate-400 mt-0.5">Entrega directa por Player ID · Pago Móvil y Binance USDT</p>
-            </div>
-            <button
-              type="button"
-              id="selectFreeFireBtn"
-              class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition active:scale-95 shrink-0"
-            >
-              Recargar
-            </button>
-          </div>
-        </article>
+<header class="sticky top-0 z-30 backdrop-blur-xl bg-[#070b17]/90 border-b border-slate-800/80">
 
-        <article class="glass-card rounded-2xl p-5 border border-dashed border-slate-700/90 flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-400/30 text-[11px] font-bold">
-              <span>🕹️</span>
-              <span>Próximamente</span>
-            </span>
-            <h3 class="font-display text-base font-bold text-white">Próximamente más juegos activos</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Por ahora solo tenemos habilitado <strong class="text-cyan-300">Free Fire</strong>. Pronto sumaremos más títulos y paquetes directamente en la tienda.
-            </p>
-          </div>
-          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs text-slate-400">
-            <span>Soporte directo WhatsApp</span>
-            <a href="https://wa.me/584269959281" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-semibold">
-              04269959281 →
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
+<div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
 
-    <!-- VISTA 2: RANKING -->
-    <section id="tab-ranking" class="hidden space-y-4">
-      <div class="glass-card rounded-2xl p-5">
-        <div class="flex items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="font-display text-base sm:text-lg font-bold text-white">Ranking de Jugadores</h2>
-            <p class="text-xs text-slate-400">Inicia desde 0 puntos por recargas completadas</p>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs font-bold">
-            Desde 0 Pts
-          </span>
-        </div>
-        <div id="rankingListContainer" class="space-y-2.5"></div>
-      </div>
-    </section>
+<!-- Marca (triple toque abre acceso oculto de Admin) -->
 
-    <!-- VISTA 3: RECARGAR -->
-    <section id="tab-recargar" class="hidden space-y-5">
-      <form id="rechargeForm" class="space-y-5">
-        <!-- Paso 1: Player ID y verificación de apodo -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Paso 1</span>
-              <h2 class="font-display text-base font-bold text-white">Juego Activo y Player ID</h2>
-            </div>
-            <span class="px-3 py-1 rounded-xl bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-bold">
-              Solo Free Fire Activo
-            </span>
-          </div>
+<div id="brandHeaderTrigger" class="flex items-center gap-2.5 cursor-pointer select-none shrink-0">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Juego seleccionado</label>
-              <div class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1024] border border-cyan-400/40 text-xs sm:text-sm font-bold text-white flex items-center justify-between">
-                <span>🔥 Free Fire</span>
-                <span class="text-[11px] text-emerald-300 font-semibold">Disponible</span>
-              </div>
-              <p class="text-[11px] text-slate-400 mt-1">Próximamente más juegos activos.</p>
-            </div>
+<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-600 flex items-center justify-center font-display font-black text-slate-950 text-xs sm:text-sm shrink-0 shadow-lg shadow-cyan-500/20">
 
-            <div>
-              <label for="rechargePlayerId" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                Player ID de Free Fire <span class="text-rose-400">*</span>
-              </label>
-              <input
-                type="text"
-                id="rechargePlayerId"
-                inputmode="numeric"
-                placeholder="Ej: 8667176996"
-                required
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1024] border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-mono"
-              />
-              <div id="playerLookupStatus" class="text-[11px] text-cyan-300 mt-1 min-h-[16px]"></div>
-              <div id="playerNicknameDisplay" class="text-xs font-extrabold text-emerald-300 mt-0.5"></div>
-            </div>
-          </div>
-        </div>
+FF
 
-        <!-- Paso 2: Selección de paquete -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Paso 2</span>
-              <h2 class="font-display text-base font-bold text-white">Selecciona tu Paquete de Diamantes</h2>
-            </div>
-            <span class="text-xs text-slate-400">
-              Recarga directa por ID · <strong class="text-amber-300">+<span class="bonus-pct-text">10</span>%</strong> bono
-            </span>
-          </div>
+</div>
 
-          <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
+<div class="shrink-0">
 
-        <!-- Paso 3: Datos de referencia y opciones de pago -->
-        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Paso 3</span>
-            <h2 class="font-display text-base font-bold text-white">Confirmación y Métodos de Pago</h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Revisa el resumen de tu paquete y despliega <strong class="text-white">Pago Móvil</strong> o <strong class="text-white">Binance</strong> para ver los datos.
-            </p>
-          </div>
+<div class="flex items-center gap-1.5">
 
-          <div id="selectedPackageSummary" class="p-3.5 rounded-xl bg-[#090e21] border border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div id="summaryPkgTitle" class="font-display text-sm font-bold text-white">110 Diamantes</div>
-              <div id="summaryPkgBonus" class="text-xs text-amber-300 font-semibold">100 + 10 bono = 110 Diamantes</div>
-            </div>
-            <div class="text-right">
-              <div id="summaryPkgBs" class="font-mono text-sm font-extrabold text-cyan-300">Bs 0,00</div>
-              <div id="summaryPkgUsdt" class="font-mono text-xs text-emerald-300">$0.00 USDT</div>
-            </div>
-          </div>
+<span class="font-display font-extrabold text-xs sm:text-base tracking-wide text-white whitespace-nowrap">RECARGAS</span>
 
-          <div>
-            <label for="paymentReferenceInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Número de referencia o ID de transacción <span class="text-rose-400">*</span>
-            </label>
-            <input
-              type="text"
-              id="paymentReferenceInput"
-              placeholder="Ej: 00481920 o Hash/Orden Binance"
-              required
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1024] border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-mono"
-            />
-          </div>
+<span class="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 whitespace-nowrap shrink-0">
 
-          <div class="pt-2 space-y-3">
-            <!-- Acordeón Pago Móvil -->
-            <div class="rounded-2xl border border-cyan-500/30 bg-[#080d1e] overflow-hidden">
-              <button
-                type="button"
-                id="togglePagoMovilBtn"
-                aria-expanded="false"
-                class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-cyan-500/5 transition"
-              >
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center text-sm font-bold">📱</span>
-                  <div>
-                    <div class="text-sm font-extrabold text-white">Pagar con Pago Móvil</div>
-                    <div class="text-[11px] text-slate-400">Banco, teléfono, cédula y monto en Bs</div>
-                  </div>
-                </div>
-                <span id="pagoMovilChevron" class="text-cyan-300 font-bold text-sm">▼</span>
-              </button>
+APK Gamer Oficial
 
-              <div id="pagoMovilPanel" class="accordion-panel hidden px-4 pb-4 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs">
-                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800/60">
-                  <span class="text-slate-400">Monto a pagar (Bs):</span>
-                  <div class="flex items-center gap-2">
-                    <strong id="pmAmountText" class="font-mono text-sm text-cyan-300">Bs 0,00</strong>
-                    <button type="button" data-copy-target="pmAmountText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800/60">
-                  <span class="text-slate-400">Banco:</span>
-                  <div class="flex items-center gap-2">
-                    <strong id="pmBankText" class="text-white">Banco de Venezuela (0102)</strong>
-                    <button type="button" data-copy-target="pmBankText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800/60">
-                  <span class="text-slate-400">Teléfono:</span>
-                  <div class="flex items-center gap-2">
-                    <strong id="pmPhoneText" class="font-mono text-white">04262160785</strong>
-                    <button type="button" data-copy-target="pmPhoneText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-2 py-1.5">
-                  <span class="text-slate-400">Cédula / RIF:</span>
-                  <div class="flex items-center gap-2">
-                    <strong id="pmCiText" class="font-mono text-white">V-32900971</strong>
-                    <button type="button" data-copy-target="pmCiText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
-                  </div>
-                </div>
-              </div>
-            </div>
+</span>
 
-            <!-- Acordeón Binance -->
-            <div class="rounded-2xl border border-amber-500/30 bg-[#080d1e] overflow-hidden">
-              <button
-                type="button"
-                id="toggleBinanceBtn"
-                aria-expanded="false"
-                class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left
+</div>
+
+<p class="text-[10px] sm:text-xs text-slate-400 whitespace-nowrap">
+
+Tasa Binance: <span id="headerRateLabel" class="text-cyan-300 font-mono font-semibold">Bs 1140.00</span> · Margen <span id="headerMarginLabel" class="text-emerald-300 font-semibold">+10%</span>
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- Botón Soporte WhatsApp + Pill Usuario/Perfil -->
+
+<div class="flex items-center gap-2 shrink-0">
+
+<a
+
+id="headerWhatsappLink"
+
+href="https://wa.me/584269959281?text=Hola%20Soporte%20RECARGAS%20APK%20Gamer%20Oficial%2C%20quiero%20abrir%20y%20consultar%20mi%20recarga%20Free%20Fire."
+
+target="_blank"
+
+rel="noopener noreferrer"
+
+class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-bold transition active:scale-95 whitespace-nowrap shrink-0"
+
+>
+
+<span class="shrink-0">💬</span>
+
+<span class="hidden md:inline">WhatsApp</span>
+
+<span id="headerWhatsappText" class="font-mono text-[11px] whitespace-nowrap">04269959281</span>
+
+</a>
+
+
+
+<button
+
+type="button"
+
+id="headerProfilePill"
+
+class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/35 text-xs font-bold transition active:scale-95 whitespace-nowrap shrink-0"
+
+>
+
+<img id="headerProfileAvatar" alt="Avatar" class="w-6 h-6 rounded-full object-cover bg-slate-800 border border-cyan-400/40 shrink-0" />
+
+<span id="headerSessionDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+
+<span id="headerProfileText" class="whitespace-nowrap">Jugador (0 pts)</span>
+
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- Contenido principal -->
+
+<main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+<!-- Banner promocional superior -->
+
+<section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-cyan-500/25">
+
+<div class="space-y-1">
+
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[11px] font-bold">
+
+<span>⚡</span>
+
+<span>+<span id="promoBonusPctLabel">10</span>% BONUS EN DIAMANTES</span>
+
+</div>
+
+<h1 class="font-display text-lg sm:text-xl font-extrabold text-white">
+
+Recargas Rápidas — Free Fire
+
+</h1>
+
+<p class="text-xs sm:text-sm text-slate-300">
+
+Compra paquetes desde 110 hasta 5,500 diamantes (+10% bono) y paga por Pago Móvil o Binance al final de tu pedido.
+
+</p>
+
+</div>
+
+<button
+
+type="button"
+
+id="promoGoRechargeBtn"
+
+class="px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 hover:from-cyan-300 hover:to-indigo-400 text-slate-950 font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-lg shadow-cyan-500/20 transition active:scale-95"
+
+>
+
+Ir a Recargar →
+
+</button>
+
+</section>
+
+
+
+<!-- ===================================================================== -->
+
+<!-- VISTA 1: INICIO -->
+
+<!-- ===================================================================== -->
+
+<section id="tab-inicio" class="space-y-6">
+
+<div class="flex items-center justify-between">
+
+<div>
+
+<h2 class="font-display text-base sm:text-lg font-bold text-white">Juegos Disponibles</h2>
+
+<p class="text-xs text-slate-400">Free Fire activo ahora · Próximamente más juegos activos</p>
+
+</div>
+
+<span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-semibold">
+
+1 Juego Activo
+
+</span>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+<!-- Juego activo: Free Fire -->
+
+<article id="gameCardFreeFire" class="glass-card rounded-2xl overflow-hidden border border-cyan-400/40 hover:neon-border-cyan transition cursor-pointer group">
+
+<div class="relative h-40 w-full overflow-hidden bg-slate-900">
+
+<img id="freeFireCardImg" alt="Free Fire" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+
+<div class="absolute inset-0 bg-gradient-to-t from-[#070b17] via-transparent to-transparent"></div>
+
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-500/90 text-slate-950 text-[11px] font-extrabold uppercase">
+
+Activo 24/7
+
+</span>
+
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 text-cyan-300 border border-cyan-400/30 text-[11px] font-bold">
+
++<span class="bonus-pct-text">10</span>% Bonus
+
+</span>
+
+</div>
+
+<div class="p-4 flex items-center justify-between gap-3">
+
+<div>
+
+<h3 class="font-display text-base font-bold text-white">Free Fire — Recarga ID</h3>
+
+<p class="text-xs text-slate-400 mt-0.5">Entrega por Player ID · Pago Móvil y Binance USDT</p>
+
+</div>
+
+<button
+
+type="button"
+
+id="selectFreeFireBtn"
+
+class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition active:scale-95 shrink-0"
+
+>
+
+Recargar
+
+</button>
+
+</div>
+
+</article>
+
+
+
+<!-- Próximamente más juegos activos -->
+
+<article class="glass-card rounded-2xl p-5 border border-dashed border-slate-700/90 flex flex-col justify-between gap-4">
+
+<div class="space-y-2">
+
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-400/30 text-[11px] font-bold">
+
+<span>🕹️</span>
+
+<span>Próximamente</span>
+
+</span>
+
+<h3 class="font-display text-base font-bold text-white">Próximamente más juegos activos</h3>
+
+<p class="text-xs text-slate-400 leading-relaxed">
+
+Por ahora solo tenemos habilitado <strong class="text-cyan-300">Free Fire</strong>. Pronto sumaremos más títulos y paquetes directamente en la tienda.
+
+</p>
+
+</div>
+
+<div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs text-slate-400">
+
+<span>Soporte directo WhatsApp</span>
+
+<a id="inicioWhatsappSupport" href="https://wa.me/584269959281" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-semibold">
+
+04269959281 →
+
+</a>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================================================== -->
+
+<!-- VISTA 2: RANKING -->
+
+<!-- ===================================================================== -->
+
+<section id="tab-ranking" class="hidden space-y-4">
+
+<div class="glass-card rounded-2xl p-5">
+
+<div class="flex items-center justify-between gap-3 mb-4">
+
+<div>
+
+<h2 class="font-display text-base sm:text-lg font-bold text-white">Ranking de Jugadores</h2>
+
+<p class="text-xs text-slate-400">Inicia desde 0 puntos · Foto, banner y puntos visibles entre jugadores</p>
+
+</div>
+
+<span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs font-bold">
+
+Desde 0 Pts
+
+</span>
+
+</div>
+
+<div id="rankingListContainer" class="space-y-2.5"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===================================================================== -->
+
+<!-- VISTA 3: RECARGAR -->
+
+<!-- ===================================================================== -->
+
+<section id="tab-recargar" class="hidden space-y-5">
+
+<form id="rechargeForm" class="space-y-5">
+
+<!-- Paso 1: Juego y Player ID -->
+
+<div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+
+<div class="flex flex-wrap items-center justify-between gap-2">
+
+<div>
+
+<span class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Paso 1</span>
+
+<h2 class="font-display text-base font-bold text-white">Juego Activo y Player ID</h2>
+
+</div>
+
+<span class="px-3 py-1 rounded-xl bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-bold">
+
+Solo Free Fire Activo
+
+</span>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+<div>
+
+<label class="block text-xs font-semibold text-slate-300 mb-1.5">Juego seleccionado</label>
+
+<div class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1024] border border-cyan-400/40 text-xs sm:text-sm font-bold text-white flex items-center justify-between">
+
+<span>🔥 Free Fire</span>
+
+<span class="text-[11px] text-emerald-300 font-semibold">Disponible</span>
+
+</div>
+
+<p class="text-[11px] text-slate-400 mt-1">Próximamente más juegos activos.</p>
+
+</div>
+
+
+
+<div>
+
+<label for="rechargePlayerId" class="block text-xs font-semibold text-slate-300 mb-1.5">
+
+Player ID de Free Fire <span class="text-rose-400">*</span>
+
+</label>
+
+<input
+
+type="text"
+
+id="rechargePlayerId"
+
+inputmode="numeric"
+
+placeholder="Ej: 123456789"
+
+required
+
+class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1024] border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-mono"
+
+/>
+
+<div id="playerLookupStatus" class="text-[11px] text-cyan-300 mt-1 min-h-[16px]"></div>
+
+<div id="playerNicknameDisplay" class="text-xs font-bold text-emerald-300 lowercase"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Paso 2: Selección de paquete -->
+
+<div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+
+<div class="flex flex-wrap items-center justify-between gap-2">
+
+<div>
+
+<span class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Paso 2</span>
+
+<h2 class="font-display text-base font-bold text-white">Selecciona tu Paquete de Diamantes</h2>
+
+</div>
+
+<span class="text-xs text-slate-400">
+
+Incluye <strong class="text-amber-300">+<span class="bonus-pct-text">10</span>%</strong> de bono
+
+</span>
+
+</div>
+
+
+
+<div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+</div>
+
+
+
+<!-- Paso 3: Datos de referencia y opciones de pago al final -->
+
+<div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+
+<div>
+
+<span class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Paso 3</span>
+
+<h2 class="font-display text-base font-bold text-white">Confirmación y Métodos de Pago</h2>
+
+<p class="text-xs text-slate-400 mt-0.5">
+
+Revisa el resumen de tu paquete y despliega abajo la opción de <strong class="text-white">Pago Móvil</strong> o <strong class="text-white">Binance</strong> para ver los datos.
+
+</p>
+
+</div>
+
+
+
+<!-- Resumen del paquete seleccionado -->
+
+<div id="selectedPackageSummary" class="p-3.5 rounded-xl bg-[#090e21] border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+
+<div>
+
+<div id="summaryPkgTitle" class="font-display text-sm font-bold text-white">110 Diamantes</div>
+
+<div id="summaryPkgBonus" class="text-xs text-amber-300 font-semibold">100 + 10 bono = 110 Diamantes</div>
+
+</div>
+
+<div class="text-right">
+
+<div id="summaryPkgBs" class="font-mono text-sm font-extrabold text-cyan-300">Bs 790,02</div>
+
+<div id="summaryPkgUsdt" class="font-mono text-xs text-emerald-300">$0.69 USDT</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Campo de referencia / comprobante -->
+
+<div>
+
+<label for="paymentReferenceInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
+
+Número de referencia o ID de transacción <span class="text-rose-400">*</span>
+
+</label>
+
+<input
+
+type="text"
+
+id="paymentReferenceInput"
+
+placeholder="Ej: 00481920 o Hash/Orden Binance"
+
+required
+
+class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1024] border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-mono"
+
+/>
+
+</div>
+
+
+
+<!-- Botones desplegables al final: Pago Móvil y Binance -->
+
+<div class="pt-2 space-y-3">
+
+<!-- Acordeón Pago Móvil -->
+
+<div class="rounded-2xl border border-cyan-500/30 bg-[#080d1e] overflow-hidden">
+
+<button
+
+type="button"
+
+id="togglePagoMovilBtn"
+
+aria-expanded="false"
+
+class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-cyan-500/5 transition"
+
+>
+
+<div class="flex items-center gap-2.5">
+
+<span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center text-sm font-bold">📱</span>
+
+<div>
+
+<div class="text-sm font-extrabold text-white">Pagar con Pago Móvil</div>
+
+<div class="text-[11px] text-slate-400">Toca para ver banco, teléfono, cédula y monto en Bs</div>
+
+</div>
+
+</div>
+
+<span id="pagoMovilChevron" class="text-cyan-300 font-bold text-sm">▼</span>
+
+</button>
+
+
+
+<div id="pagoMovilPanel" class="accordion-panel hidden px-4 pb-4 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs">
+
+<div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800/60">
+
+<span class="text-slate-400">Monto a pagar (Bs):</span>
+
+<div class="flex items-center gap-2">
+
+<strong id="pmAmountText" class="font-mono text-sm text-cyan-300">Bs 790,02</strong>
+
+<button type="button" data-copy-target="pmAmountText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
+
+</div>
+
+</div>
+
+<div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800/60">
+
+<span class="text-slate-400">Banco:</span>
+
+<div class="flex items-center gap-2">
+
+<strong id="pmBankText" class="text-white">Banco de Venezuela (0102)</strong>
+
+<button type="button" data-copy-target="pmBankText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
+
+</div>
+
+</div>
+
+<div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800/60">
+
+<span class="text-slate-400">Teléfono:</span>
+
+<div class="flex items-center gap-2">
+
+<strong id="pmPhoneText" class="font-mono text-white">04262160785</strong>
+
+<button type="button" data-copy-target="pmPhoneText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
+
+</div>
+
+</div>
+
+<div class="flex items-center justify-between gap-2 py-1.5">
+
+<span class="text-slate-400">Cédula / RIF:</span>
+
+<div class="flex items-center gap-2">
+
+<strong id="pmCiText" class="font-mono text-white">V-32900971</strong>
+
+<button type="button" data-copy-target="pmCiText" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-200 font-semibold">Copiar</button>
+
+</div>
+
+
+
+Y este es el de crear recarga
+
+
+
+const CORS_HEADERS = {
+
+'Content-Type': 'application/json',
+
+'Access-Control-Allow-Origin': '*',
+
+'Access-Control-Allow-Headers': 'Content-Type, Authorization, Idempotency-Key',
+
+'Access-Control-Allow-Methods': 'POST, OPTIONS',
+
+};
+
+
+
+export async function onRequestOptions() {
+
+return new Response(null, { status: 204, headers: CORS_HEADERS });
+
+}
+
+
+
+export async function onRequestPost(context) {
+
+const { request, env } = context;
+
+
+
+try {
+
+let payload = {};
+
+try {
+
+payload = await request.json();
+
+} catch (_) {
+
+return new Response(
+
+JSON.stringify({ ok: false, error: 'JSON de pedido inválido' }),
+
+{ status: 400, headers: CORS_HEADERS }
+
+);
+
+}
+
+
+
+const playerId = String(payload.playerId || payload.player_id || '').replace(/\D+/g, '').trim();
+
+const productId = String(
+
+payload.productId || payload.product_id || env.CENTRAL_ONE_PRODUCT_ID || ''
+
+).trim();
+
+const quantity = Math.max(1, Number(payload.quantity) || 1);
+
+const idempotencyKey = String(payload.idempotencyKey || crypto.randomUUID()).trim();
+
+
+
+const apiKey = String(env.CENTRAL_ONE_API_KEY || '').trim();
+
+if (!apiKey) {
+
+return new Response(
+
+JSON.stringify({ ok: false, error: 'Falta CENTRAL_ONE_API_KEY en Cloudflare' }),
+
+{ status: 500, headers: CORS_HEADERS }
+
+);
+
+}
+
+
+
+if (!playerId || !productId) {
+
+return new Response(
+
+JSON.stringify({ ok: false, error: 'Faltan playerId o productId' }),
+
+{ status: 400, headers: CORS_HEADERS }
+
+);
+
+}
+
+
+
+const endpoint = String(
+
+env.CENTRAL_ONE_ORDERS_URL || 'https://portal.centraloneglobal.com/api/v1/orders'
+
+).trim();
+
+
+
+const res = await fetch(endpoint, {
+
+method: 'POST',
+
+headers: {
+
+'Content-Type': 'application/json',
+
+'Accept': 'application/json',
+
+'Authorization': `Bearer ${apiKey}`,
+
+'Idempotency-Key': idempotencyKey,
+
+},
+
+body: JSON.stringify({
+
+product_id: productId,
+
+quantity,
+
+target_payload: {
+
+player_id: playerId,
+
+playerId,
+
+},
+
+}),
+
+});
+
+
+
+const text = await res.text();
+
+let data = {};
+
+try {
+
+data = JSON.parse(text);
+
+} catch (_) {
+
+data = { raw: text };
+
+}
+
+
+
+return new Response(
+
+JSON.stringify({
+
+ok: res.ok,
+
+idempotencyKey,
+
+data,
+
+}),
+
+{ status: res.ok ? 200 : res.status, headers: CORS_HEADERS }
+
+);
+
+} catch (err) {
+
+return new Response(
+
+JSON.stringify({
+
+ok: false,
+
+error: (err && err.message) || 'Error interno al crear recarga',
+
+}),
+
+{ status: 500, headers: CORS_HEADERS }
+
+);
+
+}
+
+
+
+Y este el de buscar el jugador
+
+
+
+const CORS_HEADERS = {
+
+'Content-Type': 'application/json',
+
+'Access-Control-Allow-Origin': '*',
+
+'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+
+'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+
+};
+
+
+
+export async function onRequestOptions() {
+
+return new Response(null, { status: 204, headers: CORS_HEADERS });
+
+}
+
+
+
+export async function onRequestGet(context) {
+
+const { request, env } = context;
+
+
+
+try {
+
+const apiKey = String(env.CENTRAL_ONE_API_KEY || '').trim();
+
+if (!apiKey) {
+
+return new Response(
+
+JSON.stringify({ ok: false, error: 'Falta CENTRAL_ONE_API_KEY en Cloudflare' }),
+
+{ status: 500, headers: CORS_HEADERS }
+
+);
+
+}
+
+
+
+const url = new URL(request.url);
+
+const playerId = String(
+
+url.searchParams.get('id') ||
+
+url.searchParams.get('playerId') ||
+
+url.searchParams.get('player_id') ||
+
+''
+
+).replace(/\D+/g, '').trim();
+
+
+
+// Si NO mandas un ID de jugador, te muestra el catálogo real de Central One
+
+if (!playerId) {
+
+const cat
