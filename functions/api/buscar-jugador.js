@@ -47,6 +47,8 @@ export async function onRequest(context) {
       env.CENTRAL_ONE_VALIDATE_URL || 'https://portal.centraloneglobal.com/api/v1/player/validate'
     ).trim();
 
+    const productId = String(env.CENTRAL_ONE_PRODUCT_ID || 'freefire').trim();
+
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
@@ -55,9 +57,11 @@ export async function onRequest(context) {
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        game: 'freefire',
-        player_id: playerId,
-        playerId: playerId,
+        product_id: productId,
+        target_payload: {
+          player_id: playerId,
+          playerId: playerId,
+        },
       }),
     });
 
@@ -108,4 +112,4 @@ export async function onRequest(context) {
       { status: 500, headers: CORS_HEADERS }
     );
   }
-      }
+}
