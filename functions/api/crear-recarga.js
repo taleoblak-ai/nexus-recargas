@@ -24,7 +24,9 @@ export async function onRequestPost(context) {
     }
 
     const playerId = String(payload.playerId || payload.player_id || '').replace(/\D+/g, '').trim();
-    const productId = String(payload.productId || payload.product_id || '').trim();
+    const productId = String(
+      payload.productId || payload.product_id || env.CENTRAL_ONE_PRODUCT_ID || ''
+    ).trim();
     const quantity = Math.max(1, Number(payload.quantity) || 1);
     const idempotencyKey = String(payload.idempotencyKey || crypto.randomUUID()).trim();
 
@@ -56,12 +58,12 @@ export async function onRequestPost(context) {
         'Idempotency-Key': idempotencyKey,
       },
       body: JSON.stringify({
-        game: 'freefire',
-        player_id: playerId,
-        playerId,
         product_id: productId,
-        productId,
         quantity,
+        target_payload: {
+          player_id: playerId,
+          playerId,
+        },
       }),
     });
 
@@ -90,4 +92,4 @@ export async function onRequestPost(context) {
       { status: 500, headers: CORS_HEADERS }
     );
   }
-        }
+}
