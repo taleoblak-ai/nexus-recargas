@@ -9,63 +9,86 @@ export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS_HEADERS });
 }
 
-export async function onRequest(context) {
+export async function onRequestGet(context) {
   const { request, env } = context;
 
-  if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: CORS_HEADERS });
-  }
-
   try {
-    const url = new URL(request.url);
-    let rawId = url.searchParams.get('id') || url.searchParams.get('playerId') || '';
-
-    if (!rawId && request.method === 'POST') {
-      try {
-        const parsedBody = await request.json();
-        rawId = parsedBody.id || parsedBody.playerId || parsedBody.player_id || '';
-      } catch (_) {}
-    }
-
-    const playerId = String(rawId || '').replace(/\D+/g, '').trim();
-    if (!playerId || playerId.length < 5) {
-      return new Response(
-        JSON.stringify({ ok: false, nickname: '', error: 'Player ID inválido' }),
-        { status: 400, headers: CORS_HEADERS }
-      );
-    }
-
     const apiKey = String(env.CENTRAL_ONE_API_KEY || '').trim();
     if (!apiKey) {
       return new Response(
-        JSON.stringify({ ok: false, nickname: '', error: 'Falta CENTRAL_ONE_API_KEY en Cloudflare' }),
+        JSON.stringify({ ok: false, error: 'Falta CENTRAL_ONE_API_KEY en Cloudflare' }),
         { status: 500, headers: CORS_HEADERS }
       );
     }
 
-    const endpoint = String(
-      env.CENTRAL_ONE_VALIDATE_URL || 'https://portal.centraloneglobal.com/api/v1/player/validate'
+    const url = new URL(request.url);
+
+    // MODO CATÁLOGO: Si pones ?catalogo=1 en la URL, te muestra los productos reales de Central One
+    if (url.searchParams.get('catalogo') === '1') {
+      const catRes = await fetch('https://portal.centraloneglobal.com/api/v1/catalog', {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+      });
+      const catText = await catRes.text();
+      return new Response(catText, {
+        status: catRes.status,
+        headers: CORS_HEADERS,
+      });
+    }
+
+    // MODO BUSCAR JUGADOR NORMAL
+    const playerId = String(
+      url.searchParams.get('id') ||
+      url.searchParams.get('playerId') ||
+      url.searchParams.get('player_id') ||
+      ''
+    ).replace(/\D+/g, '').trim();
+
+    if (!playerId) {
+      return new Response(
+        JSON.stringify({ ok: false, error: 'Falta el ID del jugador' }),
+        { status: 400, headers: CORS_HEADERS }
+      );
+    }
+
+    const productId = String(
+      url.searchParams.get('productId') ||
+      url.searchParams.get('product_id') ||
+      env.CENTRAL_ONE_PRODUCT_ID ||
+      ''
     ).trim();
 
-    const productId = String(env.CENTRAL_ONE_PRODUCT_ID || 'freefire').trim();
+    if (!productId) {
+      return new Response(
+        JSON.stringify({ ok: false, error: 'Falta CENTRAL_ONE_PRODUCT_ID en Cloudflare' }),
+        { status: 400, headers: CORS_HEADERS }
+      );
+    }
 
-    const response = await fetch(endpoint, {
+    const validateUrl = String(
+      env.CENTRAL_ONE_VALIDATE_URL || 'https://portal.centraloneglobal.com/api/v1/targets/validate'
+    ).trim();
+
+    const res = await fetch(validateUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
+        Accept: 'application/json',
+        Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         product_id: productId,
         target_payload: {
           player_id: playerId,
-          playerId: playerId,
+          playerId,
         },
       }),
     });
 
-    const text = await response.text();
+    const text = await res.text();
     let data = {};
     try {
       data = JSON.parse(text);
@@ -73,40 +96,28 @@ export async function onRequest(context) {
       data = { raw: text };
     }
 
-    const nested = data && typeof data.data === 'object' && data.data ? data.data : {};
-    const playerObj = data && typeof data.player === 'object' && data.player ? data.player : {};
-
-    const rawNick =
-      data.nickname ||
-      data.nick ||
-      data.player_name ||
-      data.username ||
-      nested.nickname ||
-      nested.nick ||
-      nested.player_name ||
-      nested.username ||
-      playerObj.nickname ||
-      playerObj.nick ||
-      playerObj.player_name ||
-      playerObj.username ||
+    const nickname =
+      data?.nickname ||
+      data?.player_name ||
+      data?.name ||
+      data?.data?.nickname ||
+      data?.data?.player_name ||
+      data?.target?.nickname ||
       '';
-
-    const nickname = String(rawNick || '').trim().toLowerCase();
 
     return new Response(
       JSON.stringify({
-        ok: Boolean(response.ok && nickname),
-        nickname,
+        ok: res.ok,
         playerId,
+        nickname,
         data,
       }),
-      { status: response.ok ? 200 : response.status, headers: CORS_HEADERS }
+      { status: res.ok ? 200 : res.status, headers: CORS_HEADERS }
     );
   } catch (err) {
     return new Response(
       JSON.stringify({
         ok: false,
-        nickname: '',
         error: (err && err.message) || 'Error interno al consultar jugador',
       }),
       { status: 500, headers: CORS_HEADERS }
