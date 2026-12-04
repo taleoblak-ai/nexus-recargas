@@ -29,7 +29,6 @@ export async function onRequestGet(context) {
       ''
     ).replace(/\D+/g, '').trim();
 
-    // Si NO mandas un ID de jugador, te muestra el catálogo real de Central One
     if (!playerId) {
       const catRes = await fetch('https://portal.centraloneglobal.com/api/v1/catalog', {
         method: 'GET',
@@ -45,7 +44,6 @@ export async function onRequestGet(context) {
       });
     }
 
-    // Si SÍ mandas ?id=..., valida el jugador en POST /api/v1/player/validate
     const productId = String(
       url.searchParams.get('productId') ||
       url.searchParams.get('product_id') ||
@@ -88,9 +86,12 @@ export async function onRequestGet(context) {
     }
 
     const nickname =
+      data?.player?.name ||
+      data?.player?.nickname ||
       data?.nickname ||
       data?.player_name ||
       data?.name ||
+      data?.data?.player?.name ||
       data?.data?.nickname ||
       data?.data?.player_name ||
       data?.target?.nickname ||
@@ -101,6 +102,7 @@ export async function onRequestGet(context) {
         ok: res.ok,
         playerId,
         nickname,
+        status: data?.status || '',
         data,
       }),
       { status: res.ok ? 200 : res.status, headers: CORS_HEADERS }
