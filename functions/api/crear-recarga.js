@@ -23,11 +23,13 @@ export async function onRequestPost(context) {
       );
     }
 
-    const playerId = String(payload.playerId || payload.player_id || '').replace(/\D+/g, '').trim();
+    const playerId = String(payload.playerId || payload.player_id || '')
+      .replace(/\D+/g, '')
+      .trim();
     const productId = String(
       payload.productId || payload.product_id || env.CENTRAL_ONE_PRODUCT_ID || ''
     ).trim();
-    const quantity = Math.max(1, Number(payload.quantity) || 1);
+    const quantity = Math.max(1, Number.parseInt(payload.quantity, 10) || 1);
     const idempotencyKey = String(payload.idempotencyKey || crypto.randomUUID()).trim();
 
     const apiKey = String(env.CENTRAL_ONE_API_KEY || '').trim();
@@ -62,7 +64,6 @@ export async function onRequestPost(context) {
         quantity,
         target_payload: {
           player_id: playerId,
-          playerId,
         },
       }),
     });
