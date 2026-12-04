@@ -116,4 +116,4 @@ export async function onRequestGet(context) {
       { status: 500, headers: CORS_HEADERS }
     );
   }
-} 
+}
