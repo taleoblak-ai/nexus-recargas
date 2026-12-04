@@ -45,7 +45,7 @@ export async function onRequestGet(context) {
       });
     }
 
-    // Si SÍ mandas ?id=..., valida el jugador
+    // Si SÍ mandas ?id=..., valida el jugador en POST /api/v1/player/validate
     const productId = String(
       url.searchParams.get('productId') ||
       url.searchParams.get('product_id') ||
@@ -61,7 +61,7 @@ export async function onRequestGet(context) {
     }
 
     const validateUrl = String(
-      env.CENTRAL_ONE_VALIDATE_URL || 'https://portal.centraloneglobal.com/api/v1/targets/validate'
+      env.CENTRAL_ONE_VALIDATE_URL || 'https://portal.centraloneglobal.com/api/v1/player/validate'
     ).trim();
 
     const res = await fetch(validateUrl, {
@@ -75,7 +75,6 @@ export async function onRequestGet(context) {
         product_id: productId,
         target_payload: {
           player_id: playerId,
-          playerId,
         },
       }),
     });
