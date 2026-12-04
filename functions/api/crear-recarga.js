@@ -55,16 +55,20 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
+        Accept: 'application/json',
+        Authorization: `Bearer ${apiKey}`,
         'Idempotency-Key': idempotencyKey,
       },
       body: JSON.stringify({
-        product_id: productId,
-        quantity,
-        target_payload: {
-          player_id: playerId,
-        },
+        items: [
+          {
+            product_id: productId,
+            quantity,
+            target_payload: {
+              player_id: playerId,
+            },
+          },
+        ],
       }),
     });
 
